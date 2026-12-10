@@ -1,0 +1,14 @@
+workflows:
+  android-workflow:
+    name: Android Build
+    max_build_duration: 120
+    environment:
+      flutter: 3.16.9
+      java: 17
+    scripts:
+      - name: Get dependencies
+        script: flutter pub get
+      - name: Build APK
+        script: flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
